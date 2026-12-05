@@ -1,0 +1,15 @@
+{
+  "name": "luisvargas-net",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "python3 scripts/build.py",
+    "dev": "python3 scripts/build.py && python3 -m http.server 4173 --directory dist --bind 127.0.0.1",
+    "test": "python3 -m unittest discover -s tests -v",
+    "format": "prettier --write src/assets/*.css src/assets/*.js package.json .github/workflows/*.yml",
+    "lint": "prettier --check src/assets/*.css src/assets/*.js package.json .github/workflows/*.yml"
+  },
+  "devDependencies": {
+    "prettier": "3.7.4"
+  }
+}
