@@ -58,7 +58,7 @@ def build():
     (DIST / '.nojekyll').touch()
     (DIST / 'robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: https://luisvargas.net/sitemap.xml\n')
     (DIST / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://luisvargas.net/</loc></url><url><loc>https://luisvargas.net/baby/</loc></url></urlset>')
-    (DIST / '404.html').write_text(shell('Page not found | Luis Vargas', 'Find curated catalogs and shopping guides.', '/404.html', '<main id="main" class="catalog-intro"><p class="eyebrow">PAGE NOT FOUND</p><h1>Let’s find your way.</h1><p>This page may have moved.</p><a class="button" href="/">Visit the homepage</a></main>'))
+    (DIST / '404.html').write_text(shell('Page not found | Luis Vargas', 'Find curated catalogs and shopping guides.', '/404.html', '<main id="main" class="catalog-intro"><p class="eyebrow">PAGE NOT FOUND</p><h1>Let’s find your way.</h1><p>This page may have moved.</p><a class="button" href="/">Visit the homepage</a></main>').replace('href="assets/', 'href="/assets/').replace('href="./"', 'href="/"').replace('href="baby/"', 'href="/baby/"'))
     print(f'Built {len(PRODUCTS)} products in {len(CATEGORIES)} categories at {DIST}')
 
 if __name__ == '__main__':
