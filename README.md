@@ -3,7 +3,7 @@
 Static site for **https://luisvargas.net**, hosted on GitHub Pages.
 
 - `/`: introduction, collection directory, and active Babylist registry CTA.
-- `/baby/` (also reachable at `/baby`): all 113 products in 12 categories, keyword and category filters, retailer links, affiliate disclosure, and downloadable catalog.
+- `/baby/` (also reachable at `/baby`): all 113 products in 12 categories, product thumbnails, keyword and category filters, retailer links, affiliate disclosure, and downloadable catalog.
 - `/downloads/baby-registry-catalog.pdf`: 20-page catalog with 113 interactive selection boxes. Product links return to the matching HTML entry, where the affiliate retailer link lives. The PDF's existing “Check price on Amazon” labels route through these entries.
 
 ## Requirements and commands
@@ -27,6 +27,7 @@ Commit `package-lock.json` with dependency changes. `dist/` is generated and ign
 - `scripts/build.py`: page templates and static generation.
 - `src/products.json`: public product names, descriptions, categories, retailer links, and stable IDs.
 - `src/assets/`: stylesheet, progressive-enhancement filters, favicon.
+- `src/assets/products/`: locally hosted WebP thumbnails for all 113 products.
 - `src/downloads/`: reviewed distribution PDF.
 - `tests/`: product completeness, link integrity, registry CTA, publishing boundary checks.
 - `.github/workflows/pages.yml`: automated GitHub Pages publishing.
@@ -40,6 +41,22 @@ python scripts/prepare_download.py /absolute/path/to/baby-registry-catalog.pdf
 ```
 
 The original catalog is kept outside this public repository. The script changes its 113 retailer link destinations to website product anchors and preserves the document fields. Recheck the PDF visually after regeneration. Build/test do not require `pypdf`.
+
+## Catalog copy and discovery
+
+Product names identify the brand, model and meaningful variant (size, count or color) without marketplace keyword strings. Descriptions lead with a practical use, then explain supported features and important fit or compatibility details. Base claims on the supplied catalog or newly verified product information. Do not invent testing, ratings, discounts, stock, security guarantees or health outcomes. The catalog is a curated selection, not a product review or live inventory feed.
+
+`CATEGORY_GUIDES` in `scripts/build.py` adds short decision criteria to all 12 categories. Each product is a labeled HTML article with a linked heading and a stable `#item-NNN` URL. Names, descriptions, images and affiliate shopping links are present without JavaScript. Search handles punctuation, Wi-Fi/WiFi and breast milk/breastmilk spellings.
+
+The `/baby/` title, meta description and social metadata describe the collection. Build-generated JSON-LD uses `CollectionPage`, `BreadcrumbList` and an `ItemList` with all 113 names, descriptions, images and anchor URLs, from the same data as the visible cards. This describes a catalog, without claiming merchant inventory or product rich-result eligibility. It intentionally omits offers, prices, ratings and reviews. See [Google's product snippet guidance](https://developers.google.com/search/docs/appearance/structured-data/product-snippet) and [AI search guidance](https://developers.google.com/search/docs/appearance/ai-features). No special AI-only files are required.
+
+The conversion paths are retailer price checks, PDF downloads and the active Babylist registry. Keep affiliate disclosure visible, retain the Amazon tracking tag, and direct gift buyers to Babylist for purchased status. No lead capture form or analytics is configured; any improvement in clicks, rankings or conversions requires measurement after deployment.
+
+## Product thumbnails
+
+Each product in `src/products.json` has an `image` path and an `image_source` URL for provenance. The Owlet monitor also records its matching source listing in `image_source_page`. Images are served locally; builds and visitors do not fetch retailer images. All cards include descriptive alternative text, fixed dimensions, and native lazy loading.
+
+When adding or replacing a product, verify the image matches its model and variant. Save a 480 × 480 WebP in `src/assets/products/<product-id>.webp`, with the entire product contained on a white background (no cropping or stretching), and update the source URL. Keep each thumbnail under 100 KB. Do not use tracking pixels or generic placeholders. Image preparation is a maintenance step; normal builds remain dependency-free. Run the publishing tests to check that every card has its thumbnail and that all local paths resolve.
 
 ## Custom domain
 

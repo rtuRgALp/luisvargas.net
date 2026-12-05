@@ -5,12 +5,24 @@ const products = [...document.querySelectorAll('.product')];
 const sections = [...document.querySelectorAll('.category-section')];
 const status = document.querySelector('.results');
 form.hidden = false;
-function filterProducts() {
-  const words = search.value
-    .trim()
+function normalizeSearch(value) {
+  return value
+    .normalize('NFKD')
+    .replace(/\p{M}/gu, '')
     .toLocaleLowerCase()
-    .split(/\s+/)
-    .filter(Boolean);
+    .replace(/\bwi[\s-]*fi\b/g, 'wifi')
+    .replace(/\bbreast[\s-]*milk\b/g, 'breastmilk')
+    .replace(/[^\p{L}\p{N}]+/gu, ' ')
+    .trim();
+}
+const searchableText = new Map(
+  products.map((product) => [
+    product,
+    normalizeSearch(product.dataset.search).split(/\s+/),
+  ]),
+);
+function filterProducts() {
+  const words = normalizeSearch(search.value).split(/\s+/).filter(Boolean);
   let count = 0;
   let groups = 0;
   for (const section of sections) {
@@ -18,7 +30,15 @@ function filterProducts() {
     for (const product of section.querySelectorAll('.product')) {
       const matches =
         (!category.value || category.value === section.dataset.category) &&
-        words.every((word) => product.dataset.search.includes(word));
+        words.every((word) =>
+          searchableText
+            .get(product)
+            .some((token) =>
+              word.length <= 2 || /^\d/.test(word)
+                ? token === word
+                : token.startsWith(word),
+            ),
+        );
       product.hidden = !matches;
       if (matches) visible++;
     }

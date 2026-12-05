@@ -513,6 +513,13 @@ footer p {
   white-space: nowrap;
   color: var(--muted);
 }
+.category-guide {
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.75;
+  margin-bottom: 20px;
+  max-width: 720px;
+}
 .product-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -532,6 +539,13 @@ footer p {
   outline: 3px solid var(--accent);
   outline-offset: 3px;
 }
+.product-thumbnail {
+  display: block;
+  width: 100%;
+  height: 180px;
+  object-fit: contain;
+  margin-bottom: 20px;
+}
 .product-category {
   font-size: 0.65rem;
   text-transform: uppercase;
@@ -543,6 +557,12 @@ footer p {
   font: 600 1rem/1.5 var(--sans);
   letter-spacing: 0;
   margin-bottom: 12px;
+}
+.product h3 a {
+  text-decoration: none;
+}
+.product h3 a:hover {
+  text-decoration: underline;
 }
 .description {
   font-size: 0.85rem;
@@ -825,6 +845,10 @@ footer p {
   }
   .catalog-intro {
     padding: 0;
+  }
+  .product-thumbnail {
+    width: 100px;
+    height: 100px;
   }
   .product-category {
     display: none;
